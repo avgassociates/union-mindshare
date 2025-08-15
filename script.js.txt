@@ -1,0 +1,31 @@
+async function checkMindshare() {
+  const username = document.getElementById('username').value.trim();
+  const resultDiv = document.getElementById('result');
+
+  if (!username) {
+    resultDiv.textContent = "❌ Please enter a username.";
+    return;
+  }
+
+  resultDiv.textContent = "⏳ Checking...";
+
+  try {
+    // Example API URL (replace with real Union API if available)
+    const response = await fetch(`https://union.build/api/user/${username}`);
+    
+    if (!response.ok) {
+      throw new Error("User not found or API error");
+    }
+
+    const data = await response.json();
+
+    // Example display (adjust based on API fields)
+    resultDiv.innerHTML = `
+      ✅ User: <b>${data.username}</b><br>
+      📊 Mindshare: <b>${data.mindshare}</b><br>
+      🏆 Rank: <b>${data.rank}</b>
+    `;
+  } catch (error) {
+    resultDiv.textContent = "⚠️ Could not fetch data. Check username or try again later.";
+  }
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Union Mindshare Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    input {
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔍 Union Mindshare Checker</h1>
+  <p>Enter your Twitter username to check your stats:</p>
+  
+  <input type="text" id="username" placeholder="Enter Twitter username" />
+  <button onclick="checkMindshare()">Check</button>
+  
+  <div class="result" id="result"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
